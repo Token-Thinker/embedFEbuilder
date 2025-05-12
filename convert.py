@@ -31,7 +31,7 @@ def get_unique_filepath(filepath):
 
 
 def purge_generated(base_dir):
-    confirm = input("Are you sure? This will delete all data in generated. [y/N]: ")
+    confirm = input("Are you sure? This will delete all site in generated. [y/N]: ")
     if confirm.lower() == "y":
         shutil.rmtree(base_dir)
         print("Purged generated directory.")
@@ -57,7 +57,7 @@ def gzip_dynamic(data, compresslevel=9):
 
 def convert_to_rs_string(data, var_name, bytes_per_line=16):
     """
-    Convert binary data into a Rust static byte array with the given variable name.
+    Convert binary site into a Rust static byte array with the given variable name.
     """
     lines = []
     for i in range(0, len(data), bytes_per_line):
@@ -74,7 +74,7 @@ def main():
     )
     parser.add_argument(
         "input_dir", nargs='?', default=None,
-        help="Path to input directory. Defaults to './input_files' within script root if not provided."
+        help="Path to input directory. Defaults to './site' within script root if not provided."
     )
     parser.add_argument("--debug", action="store_true", help="Enable debug mode for detailed outputs.")
     parser.add_argument("--purge", action="store_true", help="Purge the 'generated' folder and all its contents.")
@@ -99,7 +99,7 @@ def main():
     if args.input_dir:
         input_dir = args.input_dir
     else:
-        input_dir = os.path.join(script_dir, "input_files")
+        input_dir = os.path.join(script_dir, "site")
     if not os.path.isdir(input_dir):
         print(f"Error: Input directory '{input_dir}' does not exist.")
         sys.exit(1)

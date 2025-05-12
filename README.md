@@ -33,7 +33,7 @@ This workflow is ideal for serving static assets directly from embedded or bare-
 ```
 <project_root>/
 ├── convert.py        # Main script
-├── input_files/             # Default source directory
+├── site/             # Default source directory
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
@@ -55,7 +55,7 @@ This workflow is ideal for serving static assets directly from embedded or bare-
 # Make executable (optional)
 chmod +x convert.py
 
-# Run against default `input_files/`
+# Run against default `site/`
 ./convert.py [--debug]
 
 # Specify a custom input directory
